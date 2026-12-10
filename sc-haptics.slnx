@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution Items/" />
+  <Folder Name="/Solution Items/.github/" />
+  <Folder Name="/Solution Items/.github/workflows/">
+    <File Path=".github/workflows/Linux-x64.yml" />
+    <File Path=".github/workflows/Windows-x64.yml" />
+  </Folder>
+  <Project Path="OwoAdvancedSensationBuilderNet8Demo/OwoAdvancedSensationBuilder/OwoAdvancedSensationBuilder.csproj" />
+  <Project Path="sc-haptics/sc-haptics.csproj" Id="2992a623-d2ba-4fe4-8d24-b6570e4b100a" />
+  <Project Path="tact-csharp2/tact-csharp2/tact-csharp2/tact-csharp2.csproj" />
+</Solution>

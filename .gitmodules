@@ -1,0 +1,6 @@
+[submodule "OwoAdvancedSensationBuilderNet8Demo"]
+	path = OwoAdvancedSensationBuilderNet8Demo
+	url = https://github.com/joeloestreich/OwoAdvancedSensationBuilderNet8Demo
+[submodule "tact-csharp2"]
+	path = tact-csharp2
+	url = https://github.com/bhaptics/tact-csharp2

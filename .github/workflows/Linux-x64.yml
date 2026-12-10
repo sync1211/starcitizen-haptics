@@ -1,0 +1,42 @@
+name: Linux-x64
+permissions:
+  contents: read
+  actions: write
+
+env:
+  # Fix "file is in use by another process" errors during build
+  MSBUILDNODECOUNT: 1
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        submodules: true
+
+    # Install the .NET Core workload
+    - name: Install .NET Core
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 11.0.x
+
+    # Build the app
+    - name: Publish
+      run: dotnet publish sc-haptics/sc-haptics.csproj -o sc-haptics/bin/publish/Linux-x64/  -p:PublishProfile=sc-haptics/Properties/PublishProfiles/Linux-x64.pubxml
+    
+    # Upload the EXE https://github.com/marketplace/actions/upload-a-build-artifact
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: sc-haptics-linux-x64
+        path: "sc-haptics/bin/publish/Linux-x64/"
