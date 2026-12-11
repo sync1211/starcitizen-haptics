@@ -322,7 +322,7 @@ namespace sc_haptics.Classes.CLI
             Console.SetCursorPosition(left, top);
 
             Console.Write("Active effects:");
-            for (int i = 1; i < Math.Min(sensations.Length, maxHeight); i++)
+            for (int i = 0; i < Math.Min(sensations.Length, maxHeight - 1); i++)
             {
                 string sensationString = $"* {sensations[i]}";
                 if (sensationString.Length > maxWidth)
@@ -330,7 +330,7 @@ namespace sc_haptics.Classes.CLI
                     sensationString = string.Concat(sensationString.Substring(0, maxWidth - 3), "...");
                 }
 
-                Console.SetCursorPosition(left, top + i);
+                Console.SetCursorPosition(left, (top + 1) + i);
                 Console.Write(sensationString);
             }
         }
