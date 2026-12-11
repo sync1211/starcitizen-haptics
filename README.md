@@ -8,7 +8,7 @@ Supports both the [OWOSkin](https://owogame.com/) and [bHaptics TactSuit and x40
 
 ## Sensations
 
-* Evironmental pressure (OWO only for now)
+* Environmental pressure (OWO only for now)
 * G-Force
 * High Heart rate
 * Suffocation
