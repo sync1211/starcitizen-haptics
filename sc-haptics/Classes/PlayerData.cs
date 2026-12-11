@@ -298,7 +298,7 @@ Environment:
             return [
                 new StringDataPoint("Name", "Unknown", subPoints: [
                     new FloatDataPoint("Health", Health * 100, 50, 25, suffix: "&"),
-                    new PlayerStateDataPoint("State", State, " (Seated: {IsSeated})"),
+                    new PlayerStateDataPoint("State", State, $" (Seated: {IsSeated})"),
                     new FloatDataPoint("Heart Rate", HeartRate, settings.HRMin, settings.HRMax, "bpm", ThresholdDirection.Up),
                     new FloatDataPoint("Oxygen", Oxygen * 100, 50, 25, "%")
                 ]),
