@@ -15,7 +15,7 @@ namespace sc_haptics.Classes.Sensations.Sensations.Managers
 
         public bHapticsManager()
         {
-            if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
             {
                 throw new PlatformNotSupportedException("The bHaptics SDK is not yet available for Linux!");
             }
