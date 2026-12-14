@@ -143,7 +143,7 @@ namespace sc_haptics {
             try
             {
                 player.TestHaptics();
-                
+
                 string lastManufacturer = String.Empty;
                 Log.Information("Starting main loop...");
                 while (!cancellationToken.IsCancellationRequested)
@@ -185,7 +185,6 @@ namespace sc_haptics {
                             ui.Render();
                         }
                     }
-                    await Task.Delay(100);
                 }
             }
             catch (System.OperationCanceledException) { }
