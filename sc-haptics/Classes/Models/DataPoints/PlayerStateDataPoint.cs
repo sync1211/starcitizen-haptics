@@ -35,7 +35,7 @@ namespace sc_haptics.Classes.Models.DataPoints
                     Console.Write("Unknown");
 
                     // Dave told me to include a reference to The Expanse
-                    if (DateTime.UtcNow.Minute == 24 || true)
+                    if (DateTime.UtcNow.Minute == 24)
                     {
                         Console.ForegroundColor = ConsoleColor.DarkBlue;
                         Console.Write(" (Protomolecule detected!)");
