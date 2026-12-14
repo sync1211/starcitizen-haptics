@@ -145,7 +145,7 @@ namespace sc_haptics.Classes.Sensations.Managers
                 // < 0
                 if (index < 1)
                 {
-                    NonLoggerPrints.PrintError("Please enter a number larger than 1!");
+                    NonLoggerPrints.PrintError("Please enter a number larger than 0!");
                     continue;
                 }
 
