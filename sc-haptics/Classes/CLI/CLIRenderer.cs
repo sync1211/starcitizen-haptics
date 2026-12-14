@@ -337,7 +337,7 @@ namespace sc_haptics.Classes.CLI
 
         public void Dispose()
         {
-            this.logMessages.CollectionChanged += LogMessagesChanged;
+            this.logMessages.CollectionChanged -= LogMessagesChanged;
         }
     }
 }

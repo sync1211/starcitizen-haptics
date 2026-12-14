@@ -196,6 +196,8 @@ namespace sc_haptics {
 
                 manager.Dispose();
                 Log.Information("Bye!");
+
+                ui.Dispose();
                 Log.CloseAndFlush();
             }
         }
