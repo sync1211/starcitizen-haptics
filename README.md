@@ -24,7 +24,7 @@ Supports both the [OWOSkin](https://owogame.com/) and [bHaptics TactSuit and x40
 
 ### Development
 ```
-dotnet run --project sc-owoskin/sc-owoskin.csproj
+dotnet run --project sc-haptics/sc-haptics.csproj
 ```
 
 ## Configuration
