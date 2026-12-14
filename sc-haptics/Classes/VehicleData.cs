@@ -117,7 +117,7 @@ namespace sc_haptics.Classes
 
         public DataPoint AsDataPoint(AppSettings settings)
         {
-            DataPoint[] dataPoints = dataPoints = [
+            DataPoint[] dataPoints = [
                 new StringDataPoint("Name", $"{Manufacturer} {Name}"),
                 new StringDataPoint("Type", $"{ClassName} {Type}"),
                 new FloatDataPoint ("Speed", Speed, 500, 1000, "m/s"),

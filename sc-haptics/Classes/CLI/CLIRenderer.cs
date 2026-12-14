@@ -10,8 +10,8 @@ namespace sc_haptics.Classes.CLI
     internal class CLIRenderer: IDisposable
     {
 
-        private const char HSEPARTOR_CHAR = '-';
-        private const char VSEPARTOR_CHAR = '|';
+        private const char HSEPARATOR_CHAR = '-';
+        private const char VSEPARATOR_CHAR = '|';
         private ConsoleColor AccentColor = ConsoleColor.Green;
 
         private const int MIN_WIDTH = 70; // Minimum width for split layout
@@ -189,7 +189,7 @@ namespace sc_haptics.Classes.CLI
             string separatorString = String.Empty;
             for (int i = 0; i < width; i++)
             {
-                separatorString += HSEPARTOR_CHAR;
+                separatorString += HSEPARATOR_CHAR;
             }
 
             Console.ForegroundColor = color.Value;
@@ -211,7 +211,7 @@ namespace sc_haptics.Classes.CLI
             for (int i = 0; i < height; i++)
             {
                 Console.SetCursorPosition(left, top + i);
-                Console.Write(VSEPARTOR_CHAR);
+                Console.Write(VSEPARATOR_CHAR);
             }
 
             Console.ForegroundColor = currentFgColor;
