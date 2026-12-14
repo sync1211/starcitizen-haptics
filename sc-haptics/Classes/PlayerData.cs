@@ -11,7 +11,7 @@ namespace sc_haptics.Classes
     internal partial class PlayerData
     {
         private readonly AppSettings settings;
-        public string Name { get; private set; } = "Unknown";
+        public string Name { get; private set; } = "Unknown"; // Not yet provided by the telemetry lib
         public float HeartRate { get; private set; }
         public float Health { get; private set; } = 1;
         public float AmbientRadiation { get; private set; }
