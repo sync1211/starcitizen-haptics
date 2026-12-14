@@ -142,11 +142,12 @@ namespace sc_haptics {
 
             try
             {
+                player.TestHaptics();
+                
                 string lastManufacturer = String.Empty;
                 Log.Information("Starting main loop...");
                 while (!cancellationToken.IsCancellationRequested)
                 {
-                    player.TestHaptics();
 
                     IAsyncEnumerable<TelemetryFrame> frames = client.ReadTelemetryWithReconnectAsync(cancellationToken: cancellationToken);
                     await foreach (TelemetryFrame frame in frames)
