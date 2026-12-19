@@ -13,7 +13,7 @@ namespace sc_haptics.Classes.Models.DataPoints
         {
             prefix ??= String.Empty;
 
-            Console.ForegroundColor = titleColor;
+            Console.ForegroundColor = TitleColor;
             Console.Write($"{prefix}{Name}: ");
             
             if (Value)
@@ -26,7 +26,7 @@ namespace sc_haptics.Classes.Models.DataPoints
                 Console.ForegroundColor = ConsoleColor.Red;
                 Console.Write($"Inactive");
             }
-            Console.ForegroundColor = valueColor;
+            Console.ForegroundColor = ValueColor;
             Console.WriteLine(Suffix);
 
             PrintDataPoints(prefix);

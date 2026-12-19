@@ -26,7 +26,7 @@ namespace sc_haptics.Classes.Models.DataPoints
         public override void Print(string? prefix)
         {
             prefix ??= String.Empty;
-            Console.ForegroundColor = titleColor;
+            Console.ForegroundColor = TitleColor;
             Console.Write($"{prefix}{Name}: ");
             
             if (ThDirection == ThresholdDirection.Down)
@@ -62,7 +62,7 @@ namespace sc_haptics.Classes.Models.DataPoints
 
             Console.Write($"{Value:0.00}");
             
-            Console.ForegroundColor = valueColor;
+            Console.ForegroundColor = ValueColor;
             Console.WriteLine(Suffix);
 
             PrintDataPoints(prefix);

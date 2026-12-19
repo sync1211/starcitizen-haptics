@@ -26,10 +26,13 @@ namespace sc_haptics.Classes
         public string? OWOAddress;
         [JsonInclude]
         public string? HapticsBackend;
-        [JsonInclude]
 
         // Telemetry connection
+        [JsonInclude]
         public Uri TelemetryUrl = StarCitizenTelemetryClient.DefaultAddress;
+        [JsonInclude]
+        public string? TelemetryPassphrase;
+
 
         // Pressure
         [JsonInclude]

@@ -1,5 +1,6 @@
 ﻿using ROBdk97.ScLocalTelemetry.Client;
 using ROBdk97.ScLocalTelemetry.Models;
+using ROBdk97.ScLocalTelemetry.Setup;
 using sc_haptics.Classes;
 using sc_haptics.Classes.CLI;
 using sc_haptics.Classes.Logging;
@@ -7,6 +8,7 @@ using sc_haptics.Classes.Sensations.Managers;
 using sc_haptics.Classes.Sensations.Sensations.Managers;
 using Serilog;
 using System.Collections.ObjectModel;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace sc_haptics {
@@ -79,17 +81,28 @@ namespace sc_haptics {
                 Log.Information("Theme set to '{Name}'", settings.UITheme);
             }
 
-            //NOTE: Does not work on Linux
-            //var result = await TelemetrySetup.EnableAsync("PTU");
-            //if (result.RestartRequired)
-            //{
-            //    Log.Warning("Please restart RSI Launcher and then re-run this program!");
-            //    return;
-            //}
+            // Find Telemetry passphrase (Windows only)
+            if (settings.TelemetryPassphrase == null && RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            {
+                Log.Warning("No passphrase configured. Attempting to load passphrase from game profile...");
+                TelemetryProfileCredential? credential = await TelemetryProfilePassphrase.FindAsync();
+                if (credential == null)
+                {
+                    Log.Error("Could not load passphrase from profile!");
+                    return;
+                }
+
+                settings.TelemetryPassphrase = credential?.Passphrase.Value;
+            }
+            //TODO: Prompt for passphrase
 
             // Telemetry client
-            Log.Information("Configuring telemetry client...");
-            StarCitizenTelemetryClient client = new(settings.TelemetryUrl);
+            StarCitizenTelemetryOptions telemetryOptions = new()
+            {
+                Passphrase = settings.TelemetryPassphrase,
+                Address = settings.TelemetryUrl
+            };
+            StarCitizenTelemetryClient client = new(telemetryOptions, logger: null);
 
             // Select haptics backend
             if (String.IsNullOrEmpty(settings.HapticsBackend))
@@ -125,7 +138,6 @@ namespace sc_haptics {
             Log.Information("Haptics connected!");
             ui.AddSensationManager(manager);
 
-
             // Shutdown logic
             CancellationTokenSource cancellationTokenSource = new();
             Console.CancelKeyPress += (_, e) =>
@@ -154,19 +166,19 @@ namespace sc_haptics {
                     {
                         player.Update(frame);
 
-                        // Force feedback
-                        if (frame.ForceFeedback != null)
-                        {
-                            ForceFeedbackTelemetry? forceFeedback = frame.ForceFeedback;
-                            Log.Information($"FORCE-FEEDBACK: Firing: {forceFeedback.Gunfire}; Stick Shaker: {forceFeedback.StickShaker}; Angular: {forceFeedback.Angular}");
-                        }
+                        //// Force feedback testing
+                        //if (frame.ForceFeedback != null)
+                        //{
+                        //    ForceFeedbackTelemetry? forceFeedback = frame.ForceFeedback;
+                        //    Log.Information($"FORCE-FEEDBACK: Firing: {forceFeedback.Gunfire}; Stick Shaker: {forceFeedback.StickShaker}; Angular: {forceFeedback.Angular}");
+                        //}
 
                         // Refresh UI & Apply ship theme if necessary
                         if (lastManufacturer != player.Vehicle.Manufacturer)
                         {
                             if (settings.UseShipTheme)
                             {
-                                if (player.Vehicle.IsPresent && CLIThemes.Themes.TryGetValue(player.Vehicle.Manufacturer, out ConsoleColor value))
+                                if (CLIThemes.Themes.TryGetValue(player.Vehicle.Manufacturer, out ConsoleColor value))
                                 {
                                     ui.SetAccentColor(value);
                                 }

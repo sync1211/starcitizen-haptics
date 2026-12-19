@@ -20,12 +20,25 @@ Supports both the [OWOSkin](https://owogame.com/) and [bHaptics TactSuit and x40
 * (Planned) Ship Weapon Fire (force-feedback)
 * (Planned) Entering and exiting quantum
 
-## Usage
+## Setup
 
-### Development
+### Enabling the local Telemetry API
+See [Enable the Service](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/#enable-the-service)
+
+Example `user.cfg`:
 ```
-dotnet run --project sc-haptics/sc-haptics.csproj
+server.game.telemetry.enabled = 1
+server.game.telemetry.passphrase = please-change-this-passphrase
+server.game.telemetry.stream.interval.ms = 50
+server.game.telemetry.debug.displayinfo = 1
+server.game.telemetry.trigger.actions.enabled = 1
 ```
+
+### Setting up SC-Haptics
+
+Copy the value of `server.game.telemetry.passphrase` into the `settings.json` file using the key `TelemetryPassphrase`.
+
+The program will prompt you for the passphrase in a future version.
 
 ## Configuration
 
@@ -37,6 +50,7 @@ Overview of important settings:
 * `OWOAddress`: IP Address of the MyOWO app. Set to `null` to be prompted on startup.
 * `UseShipTheme`: Set to `true` to change the color of the CLI based on the ship the player is piloting.
 * `UITheme`: Sets the default CLI color when not in a ship. Uses StarCitizen manufacturer names.
+* `TelemetryPassphrase`: The value of the `server.game.telemetry.passphrase` from the `user.cfg` file.
 
 ### CLI Themes
 

@@ -11,6 +11,7 @@ namespace sc_haptics.Classes.CLI
             //TODO: Match the manufacturers received via telemetry
             { "Default", ConsoleColor.Green },
             { "Aegis", ConsoleColor.White },
+            { "Aegis Dynamics", ConsoleColor.White },
             { "Anvil", ConsoleColor.Cyan },
             { "Argo", ConsoleColor.Yellow },
             { "Banu", ConsoleColor.DarkGreen },
@@ -21,6 +22,7 @@ namespace sc_haptics.Classes.CLI
             { "Grey", ConsoleColor.Gray },
             { "Kruger", ConsoleColor.DarkGray },
             { "RSI", ConsoleColor.Blue },
+            { "Mirai", ConsoleColor.DarkCyan }
         };
     }
 }

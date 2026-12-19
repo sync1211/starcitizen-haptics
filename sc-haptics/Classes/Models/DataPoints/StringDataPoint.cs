@@ -4,7 +4,14 @@ namespace sc_haptics.Classes.Models.DataPoints
     {
         public readonly string Value;
         
-        public StringDataPoint(string name, string value, string? suffix = null, DataPoint[]? subPoints = null): base(name, suffix, subPoints)
+        public StringDataPoint(
+            string name,
+            string value,
+            string? suffix = null,
+            DataPoint[]? subPoints = null,
+            ConsoleColor? titleColor = null,
+            ConsoleColor? valueColor = null
+        ): base(name, suffix, subPoints, titleColor, valueColor)
         {
             Value = value;       
         }
@@ -13,10 +20,10 @@ namespace sc_haptics.Classes.Models.DataPoints
         {
             prefix ??= String.Empty;
             
-            Console.ForegroundColor = titleColor;
+            Console.ForegroundColor = TitleColor;
             Console.Write($"{prefix}{Name}: ");
-            
-            Console.ForegroundColor = valueColor;
+
+            Console.ForegroundColor = ValueColor;
             Console.WriteLine($"{Value}{Suffix}");
 
             PrintDataPoints(prefix);

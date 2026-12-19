@@ -11,14 +11,35 @@ namespace sc_haptics.Classes
     internal partial class PlayerData
     {
         private readonly AppSettings settings;
-        public string Name { get; private set; } = "Unknown"; // Not yet provided by the telemetry lib
+        public string Name { get; private set; } = "Unknown";
         public float HeartRate { get; private set; }
         public float Health { get; private set; } = 1;
         public float AmbientRadiation { get; private set; }
         public float Pressure { get; private set; }
         public float Oxygen { get; private set; } = 1;
 
-        public bool IsSeated { get; private set; }
+        public LocomotionState Locomotion { get; private set; }
+        public string LocomotionString
+        {
+            get
+            {
+                return Locomotion switch
+                {
+                    LocomotionState.Unknown => "Unknown",
+                    LocomotionState.OnFoot => "OnFoot",
+                    LocomotionState.Seated => "Seated",
+                    LocomotionState.Eva => "Eva",
+                    _ => "undefined"
+                };
+            }
+        }
+        public bool IsSeated
+        {
+            get
+            {
+                return Locomotion == LocomotionState.Seated;
+            }
+        }
 
         public PlayerState State { get; private set; } = PlayerState.Alive;
         public string StateString
@@ -31,7 +52,7 @@ namespace sc_haptics.Classes
                     PlayerState.Dead => "Dead",
                     PlayerState.Downed => "Downed",
                     PlayerState.Other => "Other",
-                    _ => "unknown",
+                    _ => "unknown"
                 };
             }
         }
@@ -112,16 +133,13 @@ namespace sc_haptics.Classes
                             manager.PlaySensation(PlayerSensations.SENSATION_DEATH, PlayerSensations.DeathSensation, 1);
                         }
                         break;
+                    case GameEventType.ActorEnterSeat:
+                    case GameEventType.ActorLeaveSeat:
+                        break;
                     case GameEventType.ActorSpawn:
                     case GameEventType.ActorRespawn:
                         State = PlayerState.Alive;
                         Log.Information("Player spawned!");
-                        break;
-                    case GameEventType.ActorEnterSeat:
-                        IsSeated = true;
-                        break;
-                    case GameEventType.ActorLeaveSeat:
-                        IsSeated = false;
                         break;
                     default:
                         Log.Warning("Unknown event type: {Event}", gameEvent);
@@ -132,8 +150,15 @@ namespace sc_haptics.Classes
 
         private void UpdateFromActor(ActorTelemetry actor)
         {
+            if (actor.State != null) { UpdateStatus(actor.State); }
             if (actor.Vitals != null) { UpdateVitals(actor.Vitals); }
             if (actor.Environment != null) { UpdateEnvironment(actor.Environment); }
+        }
+
+        private void UpdateStatus(ActorStatus status)
+        {
+            Name = status.PlayerName;
+            Locomotion = status.Locomotion;
         }
 
         private void UpdateVitals(ActorVitals vitals)
@@ -149,7 +174,7 @@ namespace sc_haptics.Classes
                 //      meditools or multitools
 
                 manager.PlaySensation(PlayerSensations.SENSATION_HEAL, PlayerSensations.HealSensation, Math.Max(0.25f, healthDiff));
-                Log.Information("Player healed by {Diff*100:0.00}%!", healthDiff);
+                Log.Information($"Player healed by {healthDiff * 100:0.00}%!");
             }
             Health = healthNew;
             
@@ -238,7 +263,7 @@ namespace sc_haptics.Classes
 
 
             // === Vehicle ===
-            if (Vehicle.IsPresent)
+            if (Vehicle.IsPresent && IsSeated)
             {
                 //Boost->Shaking sensation(gets more rough when boost is critical)
                 if (Vehicle.BoostActive && settings.BoostEnabled)
@@ -281,7 +306,7 @@ namespace sc_haptics.Classes
             return $"""
 Name: Unknown
     Health: {Health * 100:0.00}%
-    Status: {StateString} (Seated: {IsSeated})
+    Status: {StateString} (Seated: {Locomotion})
     HeartRate: {HeartRate:0.00}bpm
     Oxygen: {Oxygen * 100:0.00}%
     
@@ -296,12 +321,14 @@ Environment:
         public DataPoint[] AsDataPoints()
         {
             return [
-                new StringDataPoint("Name", "Unknown", subPoints: [
-                    new FloatDataPoint("Health", Health * 100, 50, 25, suffix: "&"),
-                    new PlayerStateDataPoint("State", State, $" (Seated: {IsSeated})"),
+                new StringDataPoint("Name", Name, subPoints: [
+                    new FloatDataPoint("Health", Health * 100, 50, 25, suffix: "%"),
+                    new PlayerStateDataPoint("State", State, $" ({LocomotionString})"),
                     new FloatDataPoint("Heart Rate", HeartRate, settings.HRMin, settings.HRMax, "bpm", ThresholdDirection.Up),
                     new FloatDataPoint("Oxygen", Oxygen * 100, 50, 25, "%")
-                ]),
+                ],
+                valueColor: ConsoleColor.Green
+                ),
                 new StringDataPoint("Environment", String.Empty, subPoints: [
                     new FloatDataPoint("Radiation", AmbientRadiation, settings.RadMin, settings.RadMax, "rad", ThresholdDirection.Up),
                     new FloatDataPoint("Pressure", Pressure, settings.PressureMin, settings.PressureMax, direction: ThresholdDirection.Up),

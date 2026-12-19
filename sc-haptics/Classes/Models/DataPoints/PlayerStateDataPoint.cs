@@ -13,7 +13,7 @@ namespace sc_haptics.Classes.Models.DataPoints
         {
             prefix ??= String.Empty;
 
-            Console.ForegroundColor = titleColor;
+            Console.ForegroundColor = TitleColor;
             Console.Write($"{prefix}{Name}: ");
             
             switch (Value) {
@@ -43,7 +43,7 @@ namespace sc_haptics.Classes.Models.DataPoints
                     break;
             }
 
-            Console.ForegroundColor = valueColor;
+            Console.ForegroundColor = ValueColor;
             Console.WriteLine(Suffix);
 
             PrintDataPoints(prefix);

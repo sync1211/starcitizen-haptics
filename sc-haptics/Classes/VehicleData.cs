@@ -120,8 +120,8 @@ namespace sc_haptics.Classes
             DataPoint[] dataPoints = [
                 new StringDataPoint("Name", $"{Manufacturer} {Name}"),
                 new StringDataPoint("Type", $"{ClassName} {Type}"),
-                new FloatDataPoint ("Speed", Speed, 500, 1000, "m/s"),
-                new FloatDataPoint("GForce", GForce * 100, settings.GForceMin * 100, 100, $"% (Max: {GForceMax})", ThresholdDirection.Up),
+                new FloatDataPoint ("Speed", Speed, 500, 1000, "m/s", ThresholdDirection.Up),
+                new FloatDataPoint("GForce", GForce * 100f, settings.GForceMin * 100f, 99f, $"% (Max: {GForceMax})", ThresholdDirection.Up),
                 new FloatDataPoint("Quantum", QuantumFuel * 100, 50, 25, $" (Active: {QuantumActive})"),
                 new BoolDataPoint("Boost", BoostActive, $" (Critical: {BoostCritical})")
             ];
