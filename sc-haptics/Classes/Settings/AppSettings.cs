@@ -86,6 +86,13 @@ namespace sc_haptics.Classes
         [JsonInclude]
         public bool HealEnabled = true;
 
+        // Quantum
+        [JsonInclude]
+        public bool QuantumLaunchEnabled = true;
+        public bool QuantumBrakeEnabled = true;
+        public bool QuantumTravelEnabled = true;
+        public float QuantumTravelIntensity = 1f;
+
         public void SaveToFile()
         {
             string settingsPath = Path.GetFullPath(FILE_NAME);

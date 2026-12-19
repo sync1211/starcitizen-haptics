@@ -82,6 +82,14 @@ namespace sc_haptics.Classes.Sensations
             300
         );
 
+        // Quantum Acceleration/Deceleration/Traveling -> ???
+        public const string SENSATION_QUANTUM_START = "Quantum Launch";
+        //public static MultiSensation QuantumStartSensation = new(); //TODO: Implement me!
+        public const string SENSATION_QUANTUM_STOP = "Quantum Exit";
+        //public static MultiSensation QuantumStopSensation = new(); //TODO: Implement me!
+        public const string SENSATION_QUANTUM_LOOP = "Quantum Travel";
+        //public static MultiSensation QuantumSensation = new(); //TODO: Implement me!
+
         // Ship Weapon Fire (force-feedback) -> Light kick sensation? (Depends on the weapon?)
         //TODO: Implement me!
     }

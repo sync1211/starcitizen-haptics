@@ -19,8 +19,14 @@ namespace sc_haptics.Classes
         public bool BoostActive { get; private set; }
         public bool BoostCritical { get; private set; }
 
-        public float QuantumFuel { get; private set; }
-        public bool QuantumActive { get; private set; }
+        public QuantumTravelState QuantumState { get; private set; }
+        public bool QuantumActive
+        {
+            get
+            {
+                return QuantumState == QuantumTravelState.Traveling;
+            }
+        }
 
         //public readonly Dictionary<CountermeasureType, uint> CountermeasureCounts = new();
         //public List<WeaponData> Weapons { get; private set; } = new();
@@ -44,6 +50,11 @@ namespace sc_haptics.Classes
             {
                 UpdateInstruments(vehicle.Flight.Instruments);
             }
+
+            if (vehicle.QuantumTravel != null)
+            {
+                QuantumState = vehicle.QuantumTravel.State;
+            }
         }
 
         private void UpdateInstruments(FlightInstruments instruments)
@@ -55,9 +66,6 @@ namespace sc_haptics.Classes
 
             GForce = instruments.GMeter?.Fraction ?? GForce;
             GForceMax = instruments.GMeter?.Max ?? GForceMax;
-
-            QuantumActive = QuantumFuel > instruments.QuantumFuel;
-            QuantumFuel = instruments.QuantumFuel;
         }
 
         //public void UpdateWeaponsTelemetry(WeaponsTelemetry weapons)
@@ -92,12 +100,13 @@ namespace sc_haptics.Classes
             //{
             //    counterInfo.AppendLine($"        {kvp.Key}: {kvp.Value}");
             //}
+            //TODO: Construct from DataPoints
             string[] vehicleData = [
                 $"    Name: {Manufacturer} {Name}",
                 $"    Type: {ClassName} {Type}",
                 $"    Speed: {Speed:0.00}",
                 $"    GForce: {GForce * 100:0.00}% (Max: {GForceMax}g)",
-                $"    Quantum: {QuantumFuel * 100:0.00}% (Active: {QuantumActive})",
+                $"    Quantum: {QuantumActive} ({QuantumState})",
                 $"    Boost: {BoostActive} (Critical: {BoostCritical})",
             ];
 
@@ -122,7 +131,7 @@ namespace sc_haptics.Classes
                 new StringDataPoint("Type", $"{ClassName} {Type}"),
                 new FloatDataPoint ("Speed", Speed, 500, 1000, "m/s", ThresholdDirection.Up),
                 new FloatDataPoint("GForce", GForce * 100f, settings.GForceMin * 100f, 99f, $"% (Max: {GForceMax})", ThresholdDirection.Up),
-                new FloatDataPoint("Quantum", QuantumFuel * 100, 50, 25, $" (Active: {QuantumActive})"),
+                new BoolDataPoint("Quantum", QuantumActive, $" ({QuantumState})"),
                 new BoolDataPoint("Boost", BoostActive, $" (Critical: {BoostCritical})")
             ];
 

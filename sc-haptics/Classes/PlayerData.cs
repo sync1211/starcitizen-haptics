@@ -39,6 +39,8 @@ namespace sc_haptics.Classes
             this.manager = manager;
         }
 
+        private bool IsAlreadyInQuantum; // For detecting quantum activation / deactivation changes
+
         public void TestHaptics()
         {
             manager.PlaySensation(PlayerSensations.SENSATION_HEAL, PlayerSensations.HealSensation, 1);
@@ -251,9 +253,38 @@ namespace sc_haptics.Classes
                     manager.StopSensation(PlayerSensations.SENSATION_BOOST);
                 }
 
-                //TODO: Entering and exiting quantum
+                // Quantum drive -> ???
+                if (Vehicle.QuantumActive != IsAlreadyInQuantum)
+                {
+                    if (Vehicle.QuantumActive)
+                    {
+                        if (settings.QuantumLaunchEnabled)
+                        {
+                            //TODO: Quantum start sensation
+                        }
+                    }
+                    else
+                    {
+                        if (settings.QuantumBrakeEnabled)
+                        {
+                            //TODO: Quantum end sensation
+                        }
+                    }
+                    IsAlreadyInQuantum = Vehicle.QuantumActive;
+                }
+                else
+                {
+                    if (Vehicle.QuantumActive)
+                    {
+                        if (settings.QuantumTravelEnabled)
+                        {
+                            //TODO: Quantum sensation loop
+                        }
+                    }
+                }
 
-                //G - Force(> Max)->Pressure sensation on chest
+
+                // G-Force (>Max) -> Pressure sensation on chest
                 if (settings.GForceEnabled)
                 {
                     float geForceIntensity = GetPercentage(Vehicle.GForce, settings.GForceMin, 1);
