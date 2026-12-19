@@ -11,7 +11,7 @@ namespace sc_haptics.Classes
     internal partial class PlayerData
     {
         private readonly AppSettings settings;
-        public string Name { get; private set; } = "Unknown";
+        public string Name { get; private set; } = "<Unknown>";
         public float HeartRate { get; private set; }
         public float Health { get; private set; } = 1;
         public float AmbientRadiation { get; private set; }
@@ -19,20 +19,6 @@ namespace sc_haptics.Classes
         public float Oxygen { get; private set; } = 1;
 
         public LocomotionState Locomotion { get; private set; }
-        public string LocomotionString
-        {
-            get
-            {
-                return Locomotion switch
-                {
-                    LocomotionState.Unknown => "Unknown",
-                    LocomotionState.OnFoot => "OnFoot",
-                    LocomotionState.Seated => "Seated",
-                    LocomotionState.Eva => "Eva",
-                    _ => "undefined"
-                };
-            }
-        }
         public bool IsSeated
         {
             get
@@ -41,21 +27,7 @@ namespace sc_haptics.Classes
             }
         }
 
-        public PlayerState State { get; private set; } = PlayerState.Alive;
-        public string StateString
-        {
-            get
-            {
-                return State switch
-                {
-                    PlayerState.Alive => "Alive",
-                    PlayerState.Dead => "Dead",
-                    PlayerState.Downed => "Downed",
-                    PlayerState.Other => "Other",
-                    _ => "unknown"
-                };
-            }
-        }
+        public PlayerState State { get; private set; } = PlayerState.Other;
 
         public VehicleData Vehicle = new();
 
@@ -303,10 +275,11 @@ namespace sc_haptics.Classes
 
         public override string ToString()
         {
+            //TODO: Construct from DataPoints?
             return $"""
 Name: Unknown
     Health: {Health * 100:0.00}%
-    Status: {StateString} (Seated: {Locomotion})
+    Status: {State} (Seated: {Locomotion})
     HeartRate: {HeartRate:0.00}bpm
     Oxygen: {Oxygen * 100:0.00}%
     
@@ -323,7 +296,7 @@ Environment:
             return [
                 new StringDataPoint("Name", Name, subPoints: [
                     new FloatDataPoint("Health", Health * 100, 50, 25, suffix: "%"),
-                    new PlayerStateDataPoint("State", State, $" ({LocomotionString})"),
+                    new PlayerStateDataPoint("State", State, $" (Locomotion type: {Locomotion})"),
                     new FloatDataPoint("Heart Rate", HeartRate, settings.HRMin, settings.HRMax, "bpm", ThresholdDirection.Up),
                     new FloatDataPoint("Oxygen", Oxygen * 100, 50, 25, "%")
                 ],

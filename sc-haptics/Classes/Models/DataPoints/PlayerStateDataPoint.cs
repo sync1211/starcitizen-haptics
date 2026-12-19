@@ -15,32 +15,21 @@ namespace sc_haptics.Classes.Models.DataPoints
 
             Console.ForegroundColor = TitleColor;
             Console.Write($"{prefix}{Name}: ");
-            
-            switch (Value) {
-                case PlayerState.Alive:
-                    Console.ForegroundColor = ConsoleColor.Green;
-                    Console.Write("Alive");
-                    break;
-                case PlayerState.Dead:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.Write("Dead");
-                    break;
-                case PlayerState.Downed:
-                    Console.ForegroundColor = ConsoleColor.Yellow;
-                    Console.Write("Downed");
-                    break;
-                case PlayerState.Other:
-                default:
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    Console.Write("Unknown");
 
-                    // Dave told me to include a reference to The Expanse
-                    if (DateTime.UtcNow.Minute == 24)
-                    {
-                        Console.ForegroundColor = ConsoleColor.DarkBlue;
-                        Console.Write(" (Protomolecule detected!)");
-                    }
-                    break;
+            Console.ForegroundColor = Value switch
+            {
+                PlayerState.Alive => ConsoleColor.Green,
+                PlayerState.Dead => ConsoleColor.Red,
+                PlayerState.Downed => ConsoleColor.Yellow,
+                _ => ConsoleColor.DarkRed,
+            };
+            Console.Write(Value.ToString());
+
+            // Dave told me to include a reference to The Expanse
+            if (Value == PlayerState.Other && DateTime.UtcNow.Minute == 24)
+            {
+                Console.ForegroundColor = ConsoleColor.DarkBlue;
+                Console.Write(" (Protomolecule detected!)");
             }
 
             Console.ForegroundColor = ValueColor;
