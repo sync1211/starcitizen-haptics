@@ -11,7 +11,7 @@ namespace sc_haptics.Classes.Haptics.Sensations
         public static Dictionary<string, bHapticsSensation> Sensations = new()
         {
             //// Evironmental pressure -> Crush sensation
-            //{  SensationNames.Pressure, new("pressure", 100) }, //TODO: Create effect!
+            {  SensationNames.Pressure, new("pressure", 100) },
 
             // High Heart rate(110 - 165)->Pulse sensation
             { SensationNames.Heartbeat , new("heartbeat", 500) },
@@ -20,7 +20,7 @@ namespace sc_haptics.Classes.Haptics.Sensations
             { SensationNames.Suffocate, new("suffocate", 500) },
 
             // Radiation -> Fuzzy electric sensation
-            { SensationNames.Radiation, new("radiation", 100) },
+            { SensationNames.Radiation, new("radiation", 300) },
 
             // Death -> Wave-like sensation
             { SensationNames.Death, new("death", 100) },
