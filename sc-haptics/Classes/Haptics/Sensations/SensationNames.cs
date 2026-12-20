@@ -25,7 +25,7 @@ namespace sc_haptics.Classes.Haptics.Sensations
         // Downed->tingling sensation
         public const string Downed = "Downed";
 
-        // Boost -> Shaking sensation(gets more rough when boost is critical)
+        // Boost -> Rumbling sensation (gets more rough when boost is critical)
         public const string Boost = "Boost";
         public const string BoostCritical = "Boost Critical";
 
@@ -35,7 +35,7 @@ namespace sc_haptics.Classes.Haptics.Sensations
         // Heal -> Stock healing sensation
         public const string Healing = "Heal";
 
-        // Quantum Acceleration/Deceleration/Traveling -> ???
+        // Quantum Acceleration/Deceleration/Traveling -> Shifting/soft rumbling sensation
         public const string QuantumStart = "Quantum Launch";
         public const string QuantumStop = "Quantum Exit";
         public const string QuantumLoop = "Quantum Travel";

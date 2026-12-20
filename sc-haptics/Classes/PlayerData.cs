@@ -262,14 +262,14 @@ namespace sc_haptics.Classes
                     {
                         if (settings.QuantumLaunchEnabled)
                         {
-                            //TODO: Quantum start sensation
+                            manager.PlaySensation(SensationNames.QuantumStart);
                         }
                     }
                     else
                     {
                         if (settings.QuantumBrakeEnabled)
                         {
-                            //TODO: Quantum end sensation
+                            manager.PlaySensation(SensationNames.QuantumStop);
                         }
                     }
                     IsAlreadyInQuantum = Vehicle.QuantumActive;
@@ -280,8 +280,12 @@ namespace sc_haptics.Classes
                     {
                         if (settings.QuantumTravelEnabled)
                         {
-                            //TODO: Quantum sensation loop
+                            UpdateSensationLoop(1f, SensationNames.QuantumLoop);
                         }
+                    }
+                    else
+                    {
+                        manager.StopSensation(SensationNames.QuantumLoop);
                     }
                 }
 

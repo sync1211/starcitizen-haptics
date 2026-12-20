@@ -10,8 +10,8 @@ namespace sc_haptics.Classes.Haptics.Sensations
     {
         public static Dictionary<string, bHapticsSensation> Sensations = new()
         {
-            // Evironmental pressure -> Crush sensation
-            {  SensationNames.Pressure, new("pressure", 100) },
+            //// Evironmental pressure -> Crush sensation
+            //{  SensationNames.Pressure, new("pressure", 100) }, //TODO: Create effect!
 
             // High Heart rate(110 - 165)->Pulse sensation
             { SensationNames.Heartbeat , new("heartbeat", 500) },
@@ -39,9 +39,9 @@ namespace sc_haptics.Classes.Haptics.Sensations
             { SensationNames.Healing , new ("heal", 300) },
 
             // Quantum Acceleration/Deceleration/Traveling -> ???
-            { SensationNames.QuantumStart, new("quantum_start", 999999) }, //TODO: Create effect!
-            { SensationNames.QuantumLoop, new("quantum_loop", 100) }, //TODO: Create effect!
-            { SensationNames.QuantumStop, new("quantum_stop", 999999) }, //TODO: Create effect!
+            { SensationNames.QuantumStart, new("quantum_start", 7000) },
+            { SensationNames.QuantumLoop, new("quantum_loop", 100) },
+            { SensationNames.QuantumStop, new("quantum_stop", 300) },
 
             // Ship Weapon Fire (force-feedback) -> Light kick sensation? (Depends on the weapon?)
         };

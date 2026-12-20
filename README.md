@@ -17,7 +17,7 @@ Supports both the [OWOSkin](https://owogame.com/) and [bHaptics TactSuit and x40
 * Downed
 * Boost
 * Heal
-* (WIP) Quantum Acceleration, Deceleration and Travel
+* Quantum Acceleration, Deceleration and Travel (Still WIP for OWO)
 * (Planned) Ship Weapon Fire (force-feedback)
 
 ## Setup

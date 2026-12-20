@@ -75,7 +75,7 @@ namespace sc_haptics.Classes.Haptics.Sensations
                     .WithMuscles(Muscle.All)
             },
 
-            // Quantum Acceleration/Deceleration/Traveling -> ???
+            // Quantum Acceleration/Deceleration/Traveling -> Shifting/soft rumbling sensation
             { SensationNames.QuantumStart, SensationsFactory.Create(0, 0f, 0) }, //TODO: Create sensation
             { SensationNames.QuantumLoop, SensationsFactory.Create(0, 0f, 0) }, //TODO: Create sensation
             { SensationNames.QuantumStop, SensationsFactory.Create(0, 0f, 0) }
