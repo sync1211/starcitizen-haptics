@@ -5,8 +5,6 @@ namespace sc_haptics.Classes
 {
     internal class VehicleData
     {
-
-
         public bool IsPresent { get; private set; }
         public string Name { get; private set; } = String.Empty;
         public string Manufacturer { get; private set; } = String.Empty;

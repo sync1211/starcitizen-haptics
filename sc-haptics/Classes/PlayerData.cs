@@ -4,6 +4,7 @@ using ROBdk97.ScLocalTelemetry.Models;
 using sc_haptics.Classes.Sensations.Managers;
 using sc_haptics.Classes.Models.DataPoints;
 using sc_haptics.Classes.Sensations.Sensations;
+using sc_haptics.Classes.Haptics.Managers.Sensations;
 
 
 namespace sc_haptics.Classes
@@ -43,7 +44,7 @@ namespace sc_haptics.Classes
 
         public void TestHaptics()
         {
-            manager.PlaySensation(PlayerSensations.SENSATION_HEAL, PlayerSensations.HealSensation, 1);
+            manager.PlaySensation(SensationNames.Healing, 1);
             Log.Information("Haptics test: Played heal sensation");
             //Thread.Sleep(100);
             //Log.Information("Active sensations: {S}", manager.GetPlayingSensations());
@@ -94,7 +95,7 @@ namespace sc_haptics.Classes
                         Log.Information("Player is downed"!);
                         if (settings.DownedEnabled)
                         {
-                            manager.PlayOrUpdateSensationLoop(PlayerSensations.SENSATION_DOWNED, PlayerSensations.DownedSensation, 1);
+                            manager.PlayOrUpdateSensationLoop(SensationNames.Downed, 1);
                         }
                         break;
                     case GameEventType.ActorDead:
@@ -104,7 +105,7 @@ namespace sc_haptics.Classes
                         Log.Information("Player has died!");
                         if (settings.DeathEnabled)
                         {
-                            manager.PlaySensation(PlayerSensations.SENSATION_DEATH, PlayerSensations.DeathSensation, 1);
+                            manager.PlaySensation(SensationNames.Death, 1);
                         }
                         break;
                     case GameEventType.ActorEnterSeat:
@@ -147,7 +148,7 @@ namespace sc_haptics.Classes
                 //      Medpens heal a lot at once, so they should feel different than the "soft" healing from
                 //      meditools or multitools
 
-                manager.PlaySensation(PlayerSensations.SENSATION_HEAL, PlayerSensations.HealSensation, Math.Max(0.25f, healthDiff));
+                manager.PlaySensation(SensationNames.Healing, Math.Max(0.25f, healthDiff));
                 Log.Information($"Player healed by {healthDiff * 100:0.00}%!");
             }
             Health = healthNew;
@@ -175,7 +176,7 @@ namespace sc_haptics.Classes
             return MathF.Max(0f, Math.Min(1f, result));
         }
 
-        private void UpdateSensationLoop(float intensity, string name, MultiSensation sensation)
+        private void UpdateSensationLoop(float intensity, string name)
         {
             string[] instances = manager.GetPlayingSensations();
             
@@ -189,7 +190,7 @@ namespace sc_haptics.Classes
             }
             else
             {
-                manager.PlayOrUpdateSensationLoop(name, sensation, intensity);
+                manager.PlayOrUpdateSensationLoop(name, intensity);
             }
         }
 
@@ -199,14 +200,14 @@ namespace sc_haptics.Classes
             if (State != PlayerState.Downed)
             {
                 // Player not downed -> stop downed sensation loop
-                manager.StopSensation(PlayerSensations.SENSATION_DOWNED);
+                manager.StopSensation(SensationNames.Downed);
             }
 
             // Evironmental pressure -> Crush sensation
             if (settings.PressureEnabled)
             {
                 float pressureIntensity = GetPercentage(Pressure, settings.PressureMin, settings.PressureMax);
-                UpdateSensationLoop(pressureIntensity, PlayerSensations.SENSATION_PRESSURE, PlayerSensations.PressureSensation);
+                UpdateSensationLoop(pressureIntensity, SensationNames.Pressure);
             }
 
             // High Heart rate(110 - 165) -> Pulse sensation
@@ -214,25 +215,25 @@ namespace sc_haptics.Classes
             if (settings.HeartRateEnabled)
             {
                 float hrIntensity = GetPercentage(HeartRate, settings.HRMin, settings.HRMax);
-                UpdateSensationLoop(hrIntensity, PlayerSensations.SENSATION_HEARTBEAT, PlayerSensations.HeartbeatSensation);
+                UpdateSensationLoop(hrIntensity, SensationNames.Heartbeat);
             }
 
 
             // Suffocation(Oxygen = 0)->Waves of pressure on upper chest?
             if (Oxygen <= settings.OxygenThreshold && settings.SuffocationEnabled)
             {
-                UpdateSensationLoop(1, PlayerSensations.SENSATION_SUFFOCATE, PlayerSensations.SuffocationSensation);
+                UpdateSensationLoop(1, SensationNames.Suffocate);
             }
             else
             {
-                manager.StopSensation(PlayerSensations.SENSATION_SUFFOCATE);
+                manager.StopSensation(SensationNames.Suffocate);
             }
 
             //Radiation->Fuzzy electric sensation
             if (settings.RadiationEnabled)
             {
                 float radIntensity = GetPercentage(AmbientRadiation, settings.RadMin, settings.RadMax);
-                UpdateSensationLoop(radIntensity, PlayerSensations.SENSATION_RADIATION, PlayerSensations.RadiationSensation);
+                UpdateSensationLoop(radIntensity, SensationNames.Radiation);
             }
 
 
@@ -242,15 +243,16 @@ namespace sc_haptics.Classes
                 //Boost->Shaking sensation(gets more rough when boost is critical)
                 if (Vehicle.BoostActive && settings.BoostEnabled)
                 {
-                    MultiSensation sensation = Vehicle.BoostCritical
-                        ? PlayerSensations.BoostCriticalSensation
-                        : PlayerSensations.BoostSensation;
+                    string sensation = Vehicle.BoostCritical
+                        ? SensationNames.BoostCritical
+                        : SensationNames.Boost;
 
-                    UpdateSensationLoop(1, PlayerSensations.SENSATION_BOOST, sensation);
+                    UpdateSensationLoop(1, sensation);
                 }
                 else
                 {
-                    manager.StopSensation(PlayerSensations.SENSATION_BOOST);
+                    manager.StopSensation(SensationNames.Boost);
+                    manager.StopSensation(SensationNames.BoostCritical);
                 }
 
                 // Quantum drive -> ???
@@ -293,14 +295,15 @@ namespace sc_haptics.Classes
                         //TODO: Does this happen? TEST THIS CASE!!!!
                         geForceIntensity = 0;
                     }
-                    UpdateSensationLoop(geForceIntensity, PlayerSensations.SENSATION_GFORCE, PlayerSensations.GForceSensation);
+                    UpdateSensationLoop(geForceIntensity, SensationNames.GForce);
                 }
             }
             else
             {
                 // Not sitting in a ship -> No ship sensations
-                manager.StopSensation(PlayerSensations.SENSATION_BOOST);
-                manager.StopSensation(PlayerSensations.SENSATION_GFORCE);
+                manager.StopSensation(SensationNames.Boost);
+                manager.StopSensation(SensationNames.BoostCritical);
+                manager.StopSensation(SensationNames.GForce);
             }
         }
 

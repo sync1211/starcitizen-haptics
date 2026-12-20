@@ -1,4 +1,6 @@
-﻿using sc_haptics.Classes.Sensations.Managers;
+﻿using sc_haptics.classes.haptics.managers.sensations.Helpers;
+using sc_haptics.Classes.Haptics.Managers.Sensations;
+using sc_haptics.Classes.Sensations.Managers;
 using Serilog;
 using System.Runtime.InteropServices;
 using tact_csharp2;
@@ -70,8 +72,23 @@ namespace sc_haptics.Classes.Sensations.Sensations.Managers
             return BhapticsSDK2Wrapper.isbHapticsConnected(0);
         }
 
-        public bool PlayOrUpdateSensationLoop(string name, MultiSensation sensation, float intensity)
+        private bHapticsSensation? GetSensation(string key)
         {
+            if (SensationsBHaptics.Sensations.TryGetValue(key, out bHapticsSensation sensation))
+            {
+                return sensation;
+            }
+            return null;
+        }
+
+        public bool PlayOrUpdateSensationLoop(string name, float intensity)
+        {
+            bHapticsSensation? sensation = GetSensation(name);
+            if (sensation == null)
+            {
+                return false;
+            }
+
             int requestId = requestIDMappings.GetValueOrDefault(name);
             if (!BhapticsSDK2Wrapper.isPlayingByRequestId(requestId))
             {
@@ -83,7 +100,7 @@ namespace sc_haptics.Classes.Sensations.Sensations.Managers
                 requestId = random.Next();
             }
 
-            requestId = BhapticsSDK2Wrapper.playLoop(sensation.bHapticsSensationKey, requestId, intensity, sensation.bHapticsDurationMillis, 0, 0, 0, int.MaxValue);
+            requestId = BhapticsSDK2Wrapper.playLoop(sensation.Value.Name, requestId, intensity, sensation.Value.Duration, 0, 0, 0, int.MaxValue);
             if (requestId == 0)
             {
                 return false;
@@ -93,8 +110,14 @@ namespace sc_haptics.Classes.Sensations.Sensations.Managers
             return true;
         }
 
-        public bool PlaySensation(string name, MultiSensation sensation, float intensity = 1)
+        public bool PlaySensation(string name, float intensity = 1)
         {
+            bHapticsSensation? sensation = GetSensation(name);
+            if (sensation == null)
+            {
+                return false;
+            }
+
             int requestId = requestIDMappings.GetValueOrDefault(name);
             if (requestId != 0)
             {
@@ -102,7 +125,7 @@ namespace sc_haptics.Classes.Sensations.Sensations.Managers
             }
 
             //TODO: Better way of getting the duration
-            requestId = BhapticsSDK2Wrapper.playParam(sensation.bHapticsSensationKey, requestId, intensity, sensation.bHapticsDurationMillis / 100, 0, 0);
+            requestId = BhapticsSDK2Wrapper.playParam(sensation.Value.Name, requestId, intensity, sensation.Value.Duration / 100, 0, 0);
             if (requestId == 0)
             {
                 return false;

@@ -12,6 +12,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="classes\haptics\managers\sensations\SensationsList.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="OWO" Version="2.4.2" />
     <PackageReference Include="ROBdk97.ScLocalTelemetry" Version="1.0.0" />
     <PackageReference Include="Serilog" Version="4.4.2" />

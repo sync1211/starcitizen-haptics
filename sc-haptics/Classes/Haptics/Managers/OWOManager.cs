@@ -1,5 +1,7 @@
 ﻿using OwoAdvancedSensationBuilder.manager;
 using OWOGame;
+using sc_haptics.classes.haptics.managers.sensations.Helpers;
+using sc_haptics.Classes.Haptics.Managers.Sensations;
 using sc_haptics.Classes.Logging;
 using sc_haptics.Classes.Sensations.Sensations;
 using Serilog;
@@ -37,16 +39,31 @@ namespace sc_haptics.Classes.Sensations.Managers
             OWO.Disconnect();
         }
 
-        public bool PlayOrUpdateSensationLoop(string name, MultiSensation sensation, float intensity)
+        private Sensation? GetSensation(string key)
         {
-            Sensation owoSensation = ApplyIntensity(sensation.OWOSensation, intensity);
+            if (SensationsOWO.Sensations.TryGetValue(key, out Sensation? sensation))
+            {
+                return sensation;
+            }
+            return null;
+        }
+
+        public bool PlayOrUpdateSensationLoop(string name, float intensity)
+        {
+            Sensation? baseSensation = GetSensation(name);
+            if (baseSensation == null)
+            {
+                return false;
+            }
+
+            Sensation owoSensation = ApplyIntensity(baseSensation, intensity);
 
             if (manager.getPlayingSensationInstances().ContainsKey(name))
             {
                 return UpdateSensation(name, owoSensation);
             }
 
-            AdvancedSensationStreamInstance instance = new(name, sensation.OWOSensation);
+            AdvancedSensationStreamInstance instance = new(name, owoSensation);
             return manager.play(instance.setLoop(true));
         }
 
@@ -55,9 +72,15 @@ namespace sc_haptics.Classes.Sensations.Managers
             return manager.updateSensation(sensation, name);
         }
 
-        public bool PlaySensation(string name, MultiSensation sensation, float intensity)
+        public bool PlaySensation(string name, float intensity)
         {
-            return manager.playOnce(ApplyIntensity(sensation.OWOSensation, intensity));
+            Sensation? baseSensation = GetSensation(name);
+            if (baseSensation == null)
+            {
+                return false;
+            }
+
+            return manager.playOnce(ApplyIntensity(baseSensation, intensity));
         }
 
         public void StopAll()
