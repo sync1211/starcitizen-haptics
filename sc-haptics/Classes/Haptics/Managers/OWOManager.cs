@@ -1,9 +1,7 @@
 ﻿using OwoAdvancedSensationBuilder.manager;
 using OWOGame;
-using sc_haptics.classes.haptics.managers.sensations.Helpers;
 using sc_haptics.Classes.Haptics.Sensations;
 using sc_haptics.Classes.Logging;
-using sc_haptics.Classes.Sensations.Sensations;
 using Serilog;
 using System.Text;
 
