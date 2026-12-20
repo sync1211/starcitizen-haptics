@@ -2,7 +2,8 @@
 
 Haptic integration for StarCitizen using the telemetry added in 4.10.3.
 
-Supports both the [OWOSkin](https://owogame.com/) and [bHaptics TactSuit and x40](https://www.bhaptics.com/de/) haptic vests.
+Supports both the [OWOSkin](https://owogame.com/) and [bHaptics TactSuit and x40](https://www.bhaptics.com/de/) haptic vests.</br>
+Support for more haptic systems may be added in the future.
 
 ![screenshot](./.github/screenshot.png)
 
@@ -18,7 +19,7 @@ Supports both the [OWOSkin](https://owogame.com/) and [bHaptics TactSuit and x40
 * Boost
 * Heal
 * Quantum Acceleration, Deceleration and Travel (Still WIP for OWO)
-* (Planned) Ship Weapon Fire (force-feedback)
+* (Planned) Firing ship weapons
 
 ## Setup
 
