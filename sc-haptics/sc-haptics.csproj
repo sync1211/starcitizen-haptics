@@ -12,7 +12,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="classes\haptics\managers\sensations\SensationsList.cs" />
+    <Compile Remove="Classes\Haptics\Sensations\SensationsList.cs" />
   </ItemGroup>
 
   <ItemGroup>

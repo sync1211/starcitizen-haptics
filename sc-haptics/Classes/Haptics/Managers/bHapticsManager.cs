@@ -1,5 +1,5 @@
-﻿using sc_haptics.classes.haptics.managers.sensations.Helpers;
-using sc_haptics.Classes.Haptics.Managers.Sensations;
+﻿using sc_haptics.Classes.Haptics.Helpers;
+using sc_haptics.Classes.Haptics.Sensations;
 using sc_haptics.Classes.Sensations.Managers;
 using Serilog;
 using System.Runtime.InteropServices;

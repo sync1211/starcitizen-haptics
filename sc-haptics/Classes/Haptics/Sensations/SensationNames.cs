@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace sc_haptics.Classes.Haptics.Managers.Sensations
+namespace sc_haptics.Classes.Haptics.Sensations
 {
     public static class SensationNames
     {

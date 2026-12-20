@@ -1,10 +1,10 @@
 ﻿using OWOGame;
-using sc_haptics.classes.haptics.managers.sensations.Helpers;
+using sc_haptics.Classes.Haptics.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace sc_haptics.Classes.Haptics.Managers.Sensations
+namespace sc_haptics.Classes.Haptics.Sensations
 {
     public static class SensationsBHaptics
     {

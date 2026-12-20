@@ -1,4 +1,4 @@
-﻿namespace sc_haptics.classes.haptics.managers.sensations.Helpers
+﻿namespace sc_haptics.Classes.Haptics.Helpers
 {
     public struct bHapticsSensation
     {

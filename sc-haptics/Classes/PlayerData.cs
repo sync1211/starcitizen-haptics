@@ -4,7 +4,7 @@ using ROBdk97.ScLocalTelemetry.Models;
 using sc_haptics.Classes.Sensations.Managers;
 using sc_haptics.Classes.Models.DataPoints;
 using sc_haptics.Classes.Sensations.Sensations;
-using sc_haptics.Classes.Haptics.Managers.Sensations;
+using sc_haptics.Classes.Haptics.Sensations;
 
 
 namespace sc_haptics.Classes
