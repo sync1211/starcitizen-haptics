@@ -89,8 +89,11 @@ namespace sc_haptics.Classes
         // Quantum
         [JsonInclude]
         public bool QuantumLaunchEnabled = true;
+        [JsonInclude]
         public bool QuantumBrakeEnabled = true;
+        [JsonInclude]
         public bool QuantumTravelEnabled = true;
+        [JsonInclude]
         public float QuantumTravelIntensity = 1f;
 
         public void SaveToFile()
