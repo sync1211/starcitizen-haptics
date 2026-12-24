@@ -4,6 +4,7 @@ using sc_haptics.Classes.Sensations.Managers;
 using Serilog.Events;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
+using System.Text;
 
 namespace sc_haptics.Classes.CLI
 {
@@ -37,18 +38,17 @@ namespace sc_haptics.Classes.CLI
             int logHeight = (Console.BufferHeight - 2) - lastRenderLogTop; 
             
             Console.SetCursorPosition(lastRenderLogLeft, lastRenderLogTop);
-            string emptyLine = String.Empty;
-
+            
             // Clear log area
-            for (int i = 0; i < Console.BufferWidth; i++)
-            {
-                emptyLine += ' ';
-            }
+            string emptyLine = new('#', Console.BufferWidth);
+            StringBuilder sb = new();
 
             for (int i = 0; i < logHeight; i++)
             {
-                Console.WriteLine(emptyLine);
+                sb.AppendLine(emptyLine);
             }
+            Console.Write(sb);
+
             PrintLog(lastRenderLogLeft, lastRenderLogTop, (Console.BufferHeight - 2) - lastRenderLogTop, Console.BufferWidth);
         }
 
@@ -161,10 +161,8 @@ namespace sc_haptics.Classes.CLI
             int paddingL = (int) Math.Floor(paddingLength);
             int paddingR = (int) Math.Ceiling(paddingLength);
 
-            string padL = String.Empty;
-            string padR = String.Empty;
-            for (int i = 0; i < paddingL; i++) { padL += ' '; }
-            for (int i = 0; i < paddingR; i++) { padR += ' '; }
+            string padL = new(' ', paddingL);
+            string padR = new(' ', paddingR);
 
             ConsoleColor bgColor = Console.BackgroundColor;
             ConsoleColor fgColor = Console.ForegroundColor;
@@ -186,11 +184,7 @@ namespace sc_haptics.Classes.CLI
 
             width ??= Console.BufferWidth;
 
-            string separatorString = String.Empty;
-            for (int i = 0; i < width; i++)
-            {
-                separatorString += HSEPARATOR_CHAR;
-            }
+            string separatorString = new(HSEPARATOR_CHAR, width.Value);
 
             Console.ForegroundColor = color.Value;
 
